@@ -25,6 +25,10 @@ public class UserRepository : IUserRepository
         {
             throw new DataAccessException("Could not load the user.", ex);
         }
+        catch (InvalidOperationException ex) when (ex.InnerException is SqlException)
+        {
+            throw new DataAccessException("Could not load the user.", ex);
+        }
     }
 
     public async Task<int> CreateAsync(User user)
@@ -41,6 +45,10 @@ public class UserRepository : IUserRepository
             throw new DataAccessException("Could not create the user.", ex);
         }
         catch (SqlException ex)
+        {
+            throw new DataAccessException("Could not create the user.", ex);
+        }
+        catch (InvalidOperationException ex) when (ex.InnerException is SqlException)
         {
             throw new DataAccessException("Could not create the user.", ex);
         }

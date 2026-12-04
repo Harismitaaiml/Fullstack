@@ -75,5 +75,10 @@ public class CourseRepository : ICourseRepository
         {
             throw new DataAccessException(message, ex);
         }
+        catch (InvalidOperationException ex) when (ex.InnerException is SqlException)
+        {
+            // EF Core wraps some connection failures ("transient failure") this way
+            throw new DataAccessException(message, ex);
+        }
     }
 }

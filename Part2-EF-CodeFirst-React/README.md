@@ -17,7 +17,7 @@ SchoolPortalEF/
 │   ├── DataAccess/                       EF Core repositories
 │   ├── Controllers/  Services/           same design as Part 1
 │   └── wwwroot/                          ← the React build goes here
-├── SchoolPortalEF.Tests/               ← xUnit + Moq (44 test cases)
+├── SchoolPortalEF.Tests/               ← xUnit + Moq (48 test cases)
 ├── SchoolPortalEF.Selenium/            ← Selenium E2E tests (7 test cases)
 ├── schoolportal-react/                 ← React app + Jest tests (19 tests)
 └── docs/                               ← ER diagram + concept/viva notes
@@ -62,7 +62,7 @@ This puts the finished React app into `SchoolPortalEF.Api\wwwroot`.
 3. Log in as `teacher@school.com` / `Teacher@123`, then as `student@school.com` / `Student@123`. 📸 Screenshot both views, plus adding a course and the Register page.
 
 ### Step 5: Backend unit tests (xUnit + Moq)
-In **Test Explorer**, right-click **SchoolPortalEF.Tests** and choose **Run**. All 44 should pass. 📸
+In **Test Explorer**, right-click **SchoolPortalEF.Tests** and choose **Run**. All 48 should pass. 📸
 (Or, from the terminal: `dotnet test SchoolPortalEF.Tests`)
 
 ### Step 6: Frontend unit tests (Jest)
@@ -90,13 +90,13 @@ The same steps as Part 1 (`git init`, `add`, `commit`, `remote add`, `push`, the
 
 ## Requirement → test map
 
-**Backend: xUnit + Moq (at least 5 required, 44 included)**
+**Backend: xUnit + Moq (at least 5 required, 48 included)**
 | Requirement | Tests |
 |---|---|
 | CRUD valid inputs | `CoursesControllerTests`: GetAll, GetById, Create, Update and Delete success cases |
 | Edge cases (null/invalid) | `GetById_InvalidId` (0, -5), `Create_NullRequest`, `Create_InvalidData` (4 cases), `…UnknownCourse_ReturnsNotFound` |
-| Exception handling | `…WhenDatabaseFails_Returns500` (×3), `Login_WhenDatabaseFails…` |
-| Role-based access | `RoleAttributeTests` and `RoleAccessIntegrationTests` (Student 403, Teacher 201/204, anonymous 401) |
+| Exception handling | `SqlExceptionScenarioTests`: a REAL SqlException (unreachable server) is wrapped by the repository. `…WhenDatabaseFails_Returns500` (×3) and `Login_WhenDatabaseFails…`: the API returns 500 |
+| Role-based access | `RoleAttributeTests` and `RoleAccessIntegrationTests` (Student 403 on create, update and delete; Teacher 201/204; anonymous 401) |
 | Mock repository | `ICourseRepository` / `IUserRepository` mocked with Moq |
 | EF repository | `CourseRepositoryTests` use the EF Core InMemory provider |
 

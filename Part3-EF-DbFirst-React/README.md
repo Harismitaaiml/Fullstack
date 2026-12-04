@@ -15,7 +15,7 @@ SchoolPortalDbFirst/
 │   │     ModelMetadata.cs (Data Annotations via partial classes), Roles.cs
 │   ├── Models/Dtos.cs, DataAccess/, Controllers/, Services/
 │   └── wwwroot/                                   ← React build goes here
-├── SchoolPortalDbFirst.Tests/         ← xUnit + Moq (44 test cases)
+├── SchoolPortalDbFirst.Tests/         ← xUnit + Moq (48 test cases)
 ├── schoolportal-react/                ← React app + Jest tests (19 tests)
 └── docs/
 ```
@@ -59,7 +59,7 @@ npm run build
 Then, in Visual Studio, choose **IIS Express** and press **F5**. It opens `https://localhost:44314/`. Log in as the teacher and as the student. 📸
 
 ### Step 5: Run the tests
-- Backend: **Test Explorer → Run All**. 44 tests should pass. 📸
+- Backend: **Test Explorer → Run All**. 48 tests should pass. 📸
 - Frontend: `npm test` inside `schoolportal-react`. 19 tests should pass. 📸
 - Regression: change `Credits > 10` to `> 20` in `CoursesController.cs`. A test fails. Undo it, and everything passes. 📸
 

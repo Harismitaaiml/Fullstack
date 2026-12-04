@@ -1,7 +1,23 @@
 // Karma = the test runner. It opens Chrome (headless), loads AngularJS, the app
 // and the Jasmine specs, runs them, and prints the results.
 
+var fs = require('fs');
 var web = '../SchoolPortal.Api/wwwroot/';
+
+// Karma's ChromeHeadless launcher works with Google Chrome OR Microsoft Edge (both are Chromium).
+// If CHROME_BIN is not set, use the first browser found on this PC.
+if (!process.env.CHROME_BIN) {
+    var local = process.env.LOCALAPPDATA || '';
+    var candidates = [
+        'C:/Program Files/Google/Chrome/Application/chrome.exe',
+        'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+        local + '/Google/Chrome/Application/chrome.exe',
+        'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+        'C:/Program Files/Microsoft/Edge/Application/msedge.exe'
+    ];
+    var found = candidates.filter(function (p) { return fs.existsSync(p); })[0];
+    if (found) { process.env.CHROME_BIN = found; }
+}
 
 module.exports = function (config) {
     var preprocessors = {};

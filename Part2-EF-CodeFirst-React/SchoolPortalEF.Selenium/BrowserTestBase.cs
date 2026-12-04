@@ -12,7 +12,7 @@ namespace SchoolPortalEF.Selenium;
 ///
 /// Settings (optional environment variables):
 ///   SCHOOLPORTAL_URL   default https://localhost:44313/   (the IIS Express address)
-///   BROWSER            chrome (default) or edge
+///   BROWSER            chrome or edge (default: Chrome if installed, otherwise Edge)
 ///   HEADLESS           true = no visible window (default false, so you can watch)
 /// </summary>
 public abstract class BrowserTestBase : IDisposable
@@ -30,7 +30,7 @@ public abstract class BrowserTestBase : IDisposable
     {
         BaseUrl = (Environment.GetEnvironmentVariable("SCHOOLPORTAL_URL") ?? "https://localhost:44313/").TrimEnd('/') + "/";
         var headless = string.Equals(Environment.GetEnvironmentVariable("HEADLESS"), "true", StringComparison.OrdinalIgnoreCase);
-        var browser = (Environment.GetEnvironmentVariable("BROWSER") ?? "chrome").ToLowerInvariant();
+        var browser = (Environment.GetEnvironmentVariable("BROWSER") ?? (ChromeInstalled() ? "chrome" : "edge")).ToLowerInvariant();
 
         if (browser == "edge")
         {
@@ -48,6 +48,17 @@ public abstract class BrowserTestBase : IDisposable
         }
 
         Wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(10));
+    }
+
+    private static bool ChromeInstalled()
+    {
+        var local = Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? "";
+        return new[]
+        {
+            @"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            @"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+            Path.Combine(local, @"Google\Chrome\Application\chrome.exe")
+        }.Any(File.Exists);
     }
 
     // ---------- helpers ----------

@@ -19,7 +19,7 @@ SchoolPortal/
 │   ├── Services/                     AuthService, JwtTokenService, PasswordHasher
 │   ├── wwwroot/                      AngularJS app (index.html, app/, views/, css/)
 │   └── appsettings.json              connection string + JWT settings
-├── SchoolPortal.Tests/             ← xUnit + Moq tests (39 test cases)
+├── SchoolPortal.Tests/             ← xUnit + Moq tests (43 test cases)
 ├── frontend-tests/                 ← Jasmine + Karma tests (21 specs)
 └── docs/                           ← ER diagram + concept/viva notes
 ```
@@ -59,7 +59,7 @@ SchoolPortal/
 
 ### Step 4: Run the backend unit tests (xUnit + Moq)
 1. In Visual Studio, open **Test → Test Explorer**, then click **Run All**.
-2. All 39 tests should be green. 📸
+2. All 43 tests should be green. 📸
    - Alternatively, run in a terminal from the root folder: `dotnet test`
 
 ### Step 5: Run the frontend unit tests (Jasmine + Karma)
@@ -109,12 +109,12 @@ Use `docs/Concepts-and-Viva-Notes.md` for section 7 (MVC, SSMS, database design,
 
 ## Test coverage map (assignment requirement → test)
 
-**Backend (xUnit + Moq). Required: at least 5 tests. Included: 39.**
+**Backend (xUnit + Moq). Required: at least 5 tests. Included: 43.**
 | Requirement | Tests |
 |---|---|
 | CRUD valid inputs | `GetAll_ReturnsOk…`, `GetById_ExistingId…`, `Create_ValidRequest…`, `Update_ExistingCourse…`, `Delete_ExistingCourse…` |
 | Edge cases (null / invalid) | `GetById_InvalidId…` (0, -5), `Create_NullRequest…`, `Create_InvalidData…` (empty title, credits 0/11), `…UnknownCourse_ReturnsNotFound` |
-| Exception handling (SQL failures) | `GetAll_WhenDatabaseFails_Returns500`, `Create_WhenDatabaseFails…`, `Delete_WhenDatabaseFails…`, `Login_WhenDatabaseFails…` |
+| Exception handling (SqlException scenarios) | `SqlExceptionScenarioTests`: a REAL SqlException (unreachable server) is wrapped by the DAL. `GetAll_/Create_/Delete_WhenDatabaseFails_Returns500` and `Login_WhenDatabaseFails…`: the API returns 500 |
 | Role-based access | `RoleAttributeTests` and `RoleAccessIntegrationTests` (Student → 403, Teacher → 201/204, no token → 401) |
 | Mocked DAL | Every test mocks `ICourseRepository` / `IUserRepository` with Moq. No test touches SQL Server. |
 
@@ -131,6 +131,6 @@ Use `docs/Concepts-and-Viva-Notes.md` for section 7 (MVC, SSMS, database design,
 ## Troubleshooting
 - **"A network-related error… SQL Server"**: the server name in `appsettings.json` is wrong, or the SQL Server service is stopped (check *Services* → `SQL Server (SQLEXPRESS)`).
 - **Login says "Database error"**: same cause as above. Also confirm Step 2 ran.
-- **`npm test` cannot find Chrome**: set the path, for example `set CHROME_BIN=C:\Program Files\Google\Chrome\Application\chrome.exe`, then run again.
+- **`npm test` cannot find a browser**: Karma uses Chrome or Edge automatically. If neither is found, run `set CHROME_BIN=<full path to chrome.exe or msedge.exe>`, then run again.
 - **Port already in use**: change `applicationUrl` / `sslPort` in `Properties/launchSettings.json`.
 - **Integration tests fail to start**: make sure `SchoolPortal.sln` sits in the root folder, next to the two project folders.

@@ -62,6 +62,7 @@ public class RoleAccessIntegrationTests : IClassFixture<WebApplicationFactory<Pr
         _repoMock.Setup(r => r.GetAllAsync()).ReturnsAsync(new List<Course>());
         _repoMock.Setup(r => r.CreateAsync(It.IsAny<Course>())).ReturnsAsync(1);
         _repoMock.Setup(r => r.DeleteAsync(It.IsAny<int>())).ReturnsAsync(true);
+        _repoMock.Setup(r => r.UpdateAsync(It.IsAny<Course>())).ReturnsAsync(true);
 
         _factory = factory.WithWebHostBuilder(builder =>
             builder.ConfigureTestServices(services =>
@@ -118,6 +119,22 @@ public class RoleAccessIntegrationTests : IClassFixture<WebApplicationFactory<Pr
 
         Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
         _repoMock.Verify(r => r.DeleteAsync(It.IsAny<int>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Student_CannotUpdateCourse_Returns403()
+    {
+        var response = await ClientFor(Roles.Student).PutAsJsonAsync("/api/courses/1", NewCourse);
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        _repoMock.Verify(r => r.UpdateAsync(It.IsAny<Course>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Teacher_CanUpdateCourse_Returns204()
+    {
+        var response = await ClientFor(Roles.Teacher).PutAsJsonAsync("/api/courses/1", NewCourse);
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
     }
 
     [Fact]
