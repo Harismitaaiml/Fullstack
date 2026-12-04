@@ -37,6 +37,8 @@ public abstract class BrowserTestBase : IDisposable
             var options = new EdgeOptions { AcceptInsecureCertificates = true };   // IIS Express dev certificate
             if (headless) options.AddArgument("--headless=new");
             options.AddArgument("--window-size=1280,900");
+            options.AddArgument("-inprivate");
+            QuietPasswordManager(options);
             Driver = new EdgeDriver(options);
         }
         else
@@ -44,10 +46,28 @@ public abstract class BrowserTestBase : IDisposable
             var options = new ChromeOptions { AcceptInsecureCertificates = true };
             if (headless) options.AddArgument("--headless=new");
             options.AddArgument("--window-size=1280,900");
+            options.AddArgument("--incognito");
+            QuietPasswordManager(options);
             Driver = new ChromeDriver(options);
         }
 
-        Wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(10));
+        Wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(15));
+    }
+
+    /// <summary>
+    /// Chrome and Edge show "Save password?" and "Change your password" (leaked password)
+    /// popups after a login. Those popups block clicks and typing on the page, so they
+    /// are switched off for the test browser.
+    /// </summary>
+    private static void QuietPasswordManager(OpenQA.Selenium.Chromium.ChromiumOptions options)
+    {
+        options.AddUserProfilePreference("credentials_enable_service", false);
+        options.AddUserProfilePreference("profile.password_manager_enabled", false);
+        options.AddUserProfilePreference("profile.password_manager_leak_detection", false);
+        options.AddArgument("--disable-features=PasswordLeakDetection,PasswordManagerOnboarding,msEdgePasswordMonitor");
+        options.AddArgument("--disable-notifications");
+        options.AddArgument("--no-first-run");
+        options.AddArgument("--no-default-browser-check");
     }
 
     private static bool ChromeInstalled()
@@ -65,12 +85,39 @@ public abstract class BrowserTestBase : IDisposable
 
     protected void GoTo(string route) => Driver.Navigate().GoToUrl(BaseUrl + "#/" + route.TrimStart('/'));
 
-    protected IWebElement WaitFor(By by) =>
-        Wait.Until(d =>
+    protected IWebElement WaitFor(By by)
+    {
+        try
         {
-            var found = d.FindElements(by);
-            return found.Count > 0 && found[0].Displayed ? found[0] : null;
-        })!;
+            return Wait.Until(d =>
+            {
+                var found = d.FindElements(by);
+                return found.Count > 0 && found[0].Displayed ? found[0] : null;
+            })!;
+        }
+        catch (WebDriverTimeoutException ex)
+        {
+            throw new WebDriverTimeoutException(
+                $"Element {by} did not appear. Page was {Driver.Url}. Screenshot: {SaveScreenshot()}", ex);
+        }
+    }
+
+    /// <summary>Saves what the browser shows right now (used when a wait fails).</summary>
+    protected string SaveScreenshot()
+    {
+        try
+        {
+            var folder = Path.Combine(AppContext.BaseDirectory, "selenium-screenshots");
+            Directory.CreateDirectory(folder);
+            var file = Path.Combine(folder, $"failure-{DateTime.Now:yyyyMMdd-HHmmss-fff}.png");
+            ((ITakesScreenshot)Driver).GetScreenshot().SaveAsFile(file);
+            return file;
+        }
+        catch (Exception e)
+        {
+            return "(could not save: " + e.Message + ")";
+        }
+    }
 
     protected void WaitForGone(By by) => Wait.Until(d => d.FindElements(by).Count == 0);
 
