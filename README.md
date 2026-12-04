@@ -11,3 +11,7 @@ All three use the same app: a **School Portal** where Students and Teachers regi
 Each folder has its own README with step-by-step instructions for running it on Windows with Visual Studio, SQL Server and IIS Express.
 
 Demo accounts (all parts): `teacher@school.com` / `Teacher@123` and `student@school.com` / `Student@123`.
+
+## API testing
+
+Each part has a `.http` file (Visual Studio) and there is a shared Postman collection with assertions. See [`api-tests/README.md`](api-tests/README.md).
