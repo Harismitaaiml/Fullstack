@@ -25,9 +25,15 @@
 
     <main class="container" ng-view></main>
 
-    <!-- AngularJS 1.8 from CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular-route.min.js"></script>
+    <!-- AngularJS 1.8: local copy served by the API (lib/), with the CDN as a backup -->
+    <script src="lib/angular.min.js"></script>
+    <script src="lib/angular-route.min.js"></script>
+    <script>
+        if (!window.angular) {
+            document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"><\/script>' +
+                           '<script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular-route.min.js"><\/script>');
+        }
+    </script>
 
     <!-- App scripts (module first) -->
     <script src="app/app.module.js"></script>

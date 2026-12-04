@@ -5,7 +5,9 @@
   "description": "Jasmine + Karma unit tests for the AngularJS app in SchoolPortal.Api/wwwroot",
   "scripts": {
     "test": "karma start karma.conf.js",
-    "test:watch": "karma start karma.conf.js --no-single-run --browsers Chrome"
+    "test:watch": "karma start karma.conf.js --no-single-run --browsers Chrome",
+    "copy-angular": "node copy-angular.js",
+    "postinstall": "node copy-angular.js"
   },
   "devDependencies": {
     "angular": "1.8.3",
