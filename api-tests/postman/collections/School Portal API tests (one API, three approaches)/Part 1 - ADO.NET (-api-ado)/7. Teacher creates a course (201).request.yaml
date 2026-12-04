@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/ado/courses"
+method: POST
+headers:
+  Authorization: Bearer {{teacherToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Postman Test Course",
+      "description": "Created by Postman",
+      "credits": 4
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201', function () { pm.response.to.have.status(201); });
+      var j = pm.response.json();
+      pm.test('Returns the new course with an id', function () { pm.expect(j.courseId).to.be.above(0); pm.expect(j.title).to.eql('Postman Test Course'); });
+      pm.collectionVariables.set('courseId', j.courseId);
+    language: text/javascript
+order: 7000

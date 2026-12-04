@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/ado/courses"
+method: POST
+headers:
+  Authorization: Bearer {{studentToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Student Hack",
+      "description": "Should be refused",
+      "credits": 3
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Status is 403', function () { pm.response.to.have.status(403); });
+    language: text/javascript
+order: 6000

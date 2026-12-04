@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/dbfirst/courses"
+method: POST
+headers:
+  Authorization: Bearer {{teacherToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Bad Credits",
+      "credits": 11
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Status is 400', function () { pm.response.to.have.status(400); });
+    language: text/javascript
+order: 10000

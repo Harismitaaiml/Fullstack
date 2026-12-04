@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/ado/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "student@school.com",
+      "password": "Student@123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () { pm.response.to.have.status(200); });
+      var j = pm.response.json();
+      pm.test('Returns the Student role', function () { pm.expect(j.role).to.eql('Student'); });
+      pm.collectionVariables.set('studentToken', j.token);
+    language: text/javascript
+order: 2000

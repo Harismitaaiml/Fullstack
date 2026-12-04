@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/dbfirst/courses/{{courseId}}"
+method: PUT
+headers:
+  Authorization: Bearer {{teacherToken}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Postman Test Course (updated)",
+      "description": "Updated by Postman",
+      "credits": 5
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Status is 204', function () { pm.response.to.have.status(204); });
+    language: text/javascript
+order: 9000

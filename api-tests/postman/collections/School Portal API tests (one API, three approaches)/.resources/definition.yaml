@@ -1,0 +1,7 @@
+$kind: collection
+description: "One ASP.NET Core Web API at {{baseUrl}} serves all three parts. Each folder tests one data-access approach with 16 requests: Part 1 /api/ado (ADO.NET), Part 2 /api/codefirst (EF Core Code First), Part 3 /api/dbfirst (EF Core Database First). Run the whole collection with the Collection Runner. In Postman Settings, turn OFF 'SSL certificate verification' (IIS Express uses a development certificate)."
+variables:
+  baseUrl: https://localhost:44312
+  teacherToken: ""
+  studentToken: ""
+  courseId: ""

@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/ado/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "teacher@school.com",
+      "password": "Teacher@123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () { pm.response.to.have.status(200); });
+      var j = pm.response.json();
+      pm.test('Returns a JWT and the Teacher role', function () { pm.expect(j.token).to.be.a('string').and.not.empty; pm.expect(j.role).to.eql('Teacher'); });
+      pm.collectionVariables.set('teacherToken', j.token);
+    language: text/javascript
+order: 1000

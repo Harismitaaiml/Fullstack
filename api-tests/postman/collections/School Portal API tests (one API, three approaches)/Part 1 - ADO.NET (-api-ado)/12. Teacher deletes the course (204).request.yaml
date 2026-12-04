@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/ado/courses/{{courseId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{teacherToken}}
+scripts:
+  - type: afterResponse
+    code: pm.test('Status is 204', function () { pm.response.to.have.status(204); });
+    language: text/javascript
+order: 12000

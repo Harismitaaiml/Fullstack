@@ -1,0 +1,10 @@
+# Use this workspace to collaborate
+workspace:
+  id: 3f2e350b-8aa4-45b3-86f9-dac86e1ffbfa
+
+localResources:
+  collections: []
+
+cloudResources:
+  collections:
+    ../postman/collections/School Portal API tests (one API, three approaches): 5bb60fc1-3812-4c2e-b267-be1928381405
