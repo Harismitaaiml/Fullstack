@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Logging;
 using Moq;
 using SchoolPortalDbFirst.Api.Controllers;
 using SchoolPortalDbFirst.Api.DataAccess;
@@ -65,11 +66,16 @@ public class RoleAccessIntegrationTests : IClassFixture<WebApplicationFactory<Pr
         _repoMock.Setup(r => r.UpdateAsync(It.IsAny<Course>())).ReturnsAsync(true);
 
         _factory = factory.WithWebHostBuilder(builder =>
+        {
             builder.ConfigureTestServices(services =>
             {
                 services.RemoveAll<ICourseRepository>();
                 services.AddSingleton(_repoMock.Object);
-            }));
+            });
+            // The in-memory test server has no HTTPS port; hide that harmless warning.
+            builder.ConfigureLogging(logging =>
+                logging.AddFilter("Microsoft.AspNetCore.HttpsPolicy", LogLevel.Error));
+        });
     }
 
     private HttpClient ClientFor(string? role)
