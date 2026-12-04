@@ -9,7 +9,7 @@ import { login } from '../services/authService';
 
 function renderLogin(initialEntry = '/login', onLogin = jest.fn()) {
     render(
-        <MemoryRouter initialEntries={[initialEntry]}>
+        <MemoryRouter initialEntries={[initialEntry]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <Routes>
                 <Route path="/login" element={<LoginPage onLogin={onLogin} />} />
                 <Route path="/courses" element={<div>Courses page</div>} />

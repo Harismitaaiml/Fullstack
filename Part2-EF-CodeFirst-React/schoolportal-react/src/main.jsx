@@ -7,7 +7,7 @@ import './index.css';
 // HashRouter (#/login, #/courses) works on IIS Express without any server rewrite rules.
 createRoot(document.getElementById('root')).render(
     <StrictMode>
-        <HashRouter>
+        <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <App />
         </HashRouter>
     </StrictMode>
