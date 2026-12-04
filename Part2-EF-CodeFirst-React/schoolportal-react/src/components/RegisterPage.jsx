@@ -26,7 +26,7 @@ export default function RegisterPage() {
 
     return (
         <div className="auth">
-            <AuthHero heading="Join School Portal" text="Create a Student or Teacher account in under a minute." />
+            <AuthHero heading="Get started in a minute" text="Sign up as a Student or a Teacher with your school email." />
 
             <section className="card auth-card">
                 <h1>Create an account</h1>

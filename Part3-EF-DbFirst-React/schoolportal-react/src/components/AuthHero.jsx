@@ -5,9 +5,9 @@ export default function AuthHero({ heading, text }) {
             <h2>{heading}</h2>
             <p>{text}</p>
             <ul>
-                <li>Students browse the course catalogue</li>
-                <li>Teachers create, edit and remove courses</li>
-                <li>Secure sign-in with JWT and hashed passwords</li>
+                <li>See every course on offer this term</li>
+                <li>Keep track of credits at a glance</li>
+                <li>Teachers keep the course list up to date</li>
             </ul>
         </aside>
     );

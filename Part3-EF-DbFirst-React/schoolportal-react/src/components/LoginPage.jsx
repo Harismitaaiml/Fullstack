@@ -29,7 +29,7 @@ export default function LoginPage({ onLogin }) {
 
     return (
         <div className="auth">
-            <AuthHero heading="Welcome back" text="Sign in to view the course catalogue for your school." />
+            <AuthHero heading="Your school, all in one place" text="Check your courses and credits anytime, from any device." />
 
             <section className="card auth-card">
                 <h1>Log in</h1>
