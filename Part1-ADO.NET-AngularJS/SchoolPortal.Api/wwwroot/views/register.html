@@ -1,0 +1,31 @@
+<section class="card narrow">
+    <h1>Create an account</h1>
+
+    <form name="regForm" ng-submit="regForm.$valid && vm.register()" novalidate>
+        <label>Name
+            <input type="text" ng-model="vm.account.name" required maxlength="100" />
+        </label>
+        <label>Date of birth
+            <input type="date" ng-model="vm.account.dateOfBirth" required />
+        </label>
+        <label>Designation
+            <select ng-model="vm.account.designation" required>
+                <option value="Student">Student</option>
+                <option value="Teacher">Teacher</option>
+            </select>
+        </label>
+        <label>Email
+            <input type="email" ng-model="vm.account.email" required />
+        </label>
+        <label>Password (min 6 characters)
+            <input type="password" ng-model="vm.account.password" required ng-minlength="6" />
+        </label>
+
+        <p class="alert alert-error" ng-if="vm.error">{{ vm.error }}</p>
+        <p class="alert alert-ok" ng-if="vm.success">{{ vm.success }}</p>
+
+        <button type="submit" class="btn btn-primary" ng-disabled="vm.busy || regForm.$invalid">Register</button>
+    </form>
+
+    <p class="muted">Already registered? <a href="#!/login">Log in</a></p>
+</section>

@@ -1,0 +1,16 @@
+# Visual Studio / .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+TestResults/
+*.log
+
+# Node / React
+node_modules/
+coverage/
+
+# OS
+Thumbs.db
+.DS_Store

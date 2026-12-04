@@ -1,0 +1,53 @@
+<section class="card">
+    <h1>Courses</h1>
+    <p class="muted" ng-if="!vm.isTeacher" id="readonly-note">You are viewing courses in read-only mode.</p>
+
+    <p class="alert alert-error" ng-if="vm.error" id="courses-error">{{ vm.error }}</p>
+
+    <!-- Teacher only: add / edit form -->
+    <form id="course-form" class="course-form" name="courseForm" ng-if="vm.isTeacher"
+          ng-submit="courseForm.$valid && vm.save()" novalidate>
+        <h2>{{ vm.editingId ? 'Edit course' : 'Add a course' }}</h2>
+        <label>Title
+            <input type="text" ng-model="vm.form.title" required maxlength="150" />
+        </label>
+        <label>Description
+            <textarea ng-model="vm.form.description" maxlength="1000"></textarea>
+        </label>
+        <label>Credits (1-10)
+            <input type="number" ng-model="vm.form.credits" min="1" max="10" required />
+        </label>
+        <button type="submit" class="btn btn-primary" ng-disabled="courseForm.$invalid">
+            {{ vm.editingId ? 'Save changes' : 'Add course' }}
+        </button>
+        <button type="button" class="btn btn-light" ng-if="vm.editingId" ng-click="vm.cancelEdit()">Cancel</button>
+    </form>
+
+    <p ng-if="vm.loading">Loading...</p>
+
+    <table class="table" ng-if="!vm.loading && vm.courses.length">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Credits</th>
+                <th ng-if="vm.isTeacher" class="actions-col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="c in vm.courses track by c.courseId" class="course-row">
+                <td>{{ c.courseId }}</td>
+                <td>{{ c.title }}</td>
+                <td>{{ c.description }}</td>
+                <td>{{ c.credits }}</td>
+                <td ng-if="vm.isTeacher" class="actions">
+                    <button class="btn btn-light btn-edit" ng-click="vm.edit(c)">Edit</button>
+                    <button class="btn btn-danger btn-delete" ng-click="vm.remove(c)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p ng-if="!vm.loading && !vm.courses.length && !vm.error" class="muted">No courses yet.</p>
+</section>

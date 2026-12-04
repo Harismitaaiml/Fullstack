@@ -1,0 +1,21 @@
+{
+  "name": "schoolportal-frontend-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jasmine + Karma unit tests for the AngularJS app in SchoolPortal.Api/wwwroot",
+  "scripts": {
+    "test": "karma start karma.conf.js",
+    "test:watch": "karma start karma.conf.js --no-single-run --browsers Chrome"
+  },
+  "devDependencies": {
+    "angular": "1.8.3",
+    "angular-mocks": "1.8.3",
+    "angular-route": "1.8.3",
+    "jasmine-core": "^4.6.1",
+    "karma": "^6.4.4",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-jasmine": "^5.1.0",
+    "karma-ng-html2js-preprocessor": "^1.0.0",
+    "karma-spec-reporter": "^0.0.36"
+  }
+}
