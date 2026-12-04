@@ -48,7 +48,6 @@ export default function LoginPage({ onLogin }) {
             </form>
 
             <p className="muted">No account? <Link to="/register">Register here</Link></p>
-            <p className="muted small">Demo: teacher@school.com / Teacher@123 · student@school.com / Student@123</p>
         </section>
     );
 }
