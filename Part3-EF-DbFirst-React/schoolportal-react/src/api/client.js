@@ -6,7 +6,8 @@ import { clearSession, getToken } from '../services/session';
  *  - request interceptor: adds "Authorization: Bearer <JWT>"
  *  - response interceptor: on 401 (token missing/expired) logs out and goes to the login page
  */
-const client = axios.create({ baseURL: '/api' });
+// EF Core Database First endpoints of the shared API
+const client = axios.create({ baseURL: '/api/dbfirst' });
 
 client.interceptors.request.use((config) => {
     const token = getToken();

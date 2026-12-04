@@ -1,7 +1,9 @@
 # Concepts and Viva Notes (Part 3, Section 7)
 
+> **One shared API:** Part 3 is the **EF Core Database First** slice of `SchoolPortal.Api`: URLs under `/api/dbfirst`, scaffolded code in `SchoolPortal.Api/DataAccess/DbFirst/`, React app served at `/part3/`.
+
 ## 7.1 MVC / Web API
-- **Model**: `Models/User.cs`, `Course.cs` (`Course` and `Enrollment`), and the DTOs in `Models/Dtos.cs`.
+- **Model**: the scaffolded classes in `DataAccess/DbFirst/Models/` (`User`, `Course`, `Enrollment`), mapped to the shared API models in `Models/` (`Course`, `User`, DTOs).
 - **Controller**: `CoursesController`, `AuthController`. They handle requests, apply rules and return status codes.
 - **View**: the React app. The API returns JSON, and React renders it.
 - **REST**: GET = read, POST = create, PUT = update, DELETE = delete. Status codes: 200/201/204/400/401/403/404/500.
@@ -27,13 +29,13 @@
 | Concept | Where in this project |
 |---|---|
 | **Database is the source of truth** | `Database/SchoolPortalDbFirst.sql` is written first. Schema changes start in SQL Server |
-| **Scaffold-DbContext** | Reverse-engineers the tables into `Models/*.cs` and `Data/SchoolPortalContext.cs` |
+| **Scaffold-DbContext** | Reverse-engineers the tables into `DataAccess/DbFirst/Models/*.cs` and `DataAccess/DbFirst/SchoolPortalContext.cs` |
 | **DbContext** | `SchoolPortalContext`: `DbSet<>` per table, Fluent API config read from the DB (keys, indexes, FKs, defaults) |
 | **Manual model updates** | After `ALTER TABLE`, re-run `Scaffold-DbContext ... -Force` (README, Step 3) |
-| **Data Annotations on scaffolded classes** | `Models/Custom/ModelMetadata.cs` uses `partial` classes + `[ModelMetadataType]`, so re-scaffolding never deletes them |
-| **Connection string** | `appsettings.json`. The scaffold command reads it with `Name=ConnectionStrings:DefaultConnection` |
+| **Data Annotations on scaffolded classes** | `DataAccess/DbFirst/Models/ModelMetadata.cs` uses `partial` classes + `[ModelMetadataType]`, so re-scaffolding never deletes them |
+| **Connection string** | `appsettings.json`. The scaffold command reads it with `Name=ConnectionStrings:DbFirst` |
 | **`DateOnly`** | SQL `date` columns scaffold to `DateOnly` in EF Core 8 |
-| **DTOs** | The API returns `CourseDto`, not the generated entity, so the JSON stays stable when the DB changes |
+| **Mapping** | `DbFirst/CourseRepository` maps the scaffolded classes to the shared `Course` model, so the API's JSON stays the same when the database is re-scaffolded |
 
 **Code First vs Database First:** In Code First you write C# classes and migrations create the DB. In Database First you write the DB, and scaffolding creates the C#. DB First suits existing or DBA-owned databases.
 

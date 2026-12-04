@@ -1,6 +1,6 @@
 // Shared test helpers (loaded before the specs).
 
-var SESSION_KEY = 'schoolPortal.session';
+var SESSION_KEY = 'schoolPortal.part1.session';
 
 /** Pretends a user is logged in by writing a session into localStorage. */
 function loginAs(role) {

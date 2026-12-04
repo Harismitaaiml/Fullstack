@@ -2,7 +2,7 @@
 // and the Jasmine specs, runs them, and prints the results.
 
 var fs = require('fs');
-var web = '../SchoolPortal.Api/wwwroot/';
+var web = '../../SchoolPortal.Api/wwwroot/part1/';   // AngularJS app is served by the shared API
 
 // Karma's ChromeHeadless launcher works with Google Chrome OR Microsoft Edge (both are Chromium).
 // If CHROME_BIN is not set, use the first browser found on this PC.
@@ -44,7 +44,7 @@ module.exports = function (config) {
         ngHtml2JsPreprocessor: {
             moduleName: 'templates',
             cacheIdFromPath: function (filepath) {
-                return filepath.replace(/\\/g, '/').replace(/^.*wwwroot\//, '');
+                return filepath.replace(/\\/g, '/').replace(/^.*wwwroot\/part1\//, '');
             }
         },
 

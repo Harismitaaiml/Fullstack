@@ -1,5 +1,5 @@
 // Keeps the JWT and user info in localStorage.
-export const SESSION_KEY = 'schoolPortal.session';
+export const SESSION_KEY = 'schoolPortal.part2.session';
 
 export function saveSession(data) {
     localStorage.setItem(SESSION_KEY, JSON.stringify({

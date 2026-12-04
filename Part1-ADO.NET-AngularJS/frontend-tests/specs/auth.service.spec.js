@@ -17,7 +17,7 @@ describe('AuthService', function () {
 
     it('stores the JWT and role after a successful login', function () {
         // Arrange
-        $httpBackend.expectPOST('/api/auth/login', { email: 'teacher@school.com', password: 'Teacher@123' })
+        $httpBackend.expectPOST('/api/ado/auth/login', { email: 'teacher@school.com', password: 'Teacher@123' })
             .respond(200, {
                 token: 'jwt-abc', name: 'Asha', email: 'teacher@school.com', role: 'Teacher',
                 expiresAt: new Date(Date.now() + 3600000).toISOString()
@@ -35,7 +35,7 @@ describe('AuthService', function () {
 
     it('rejects with the server message and stores nothing when login fails', function () {
         var error;
-        $httpBackend.expectPOST('/api/auth/login').respond(401, { message: 'Invalid email or password.' });
+        $httpBackend.expectPOST('/api/ado/auth/login').respond(401, { message: 'Invalid email or password.' });
 
         AuthService.login('x@school.com', 'wrong').catch(function (msg) { error = msg; });
         $httpBackend.flush();
@@ -47,7 +47,7 @@ describe('AuthService', function () {
 
     it('uses a fallback message when the server is unreachable', function () {
         var error;
-        $httpBackend.expectPOST('/api/auth/login').respond(-1);   // network failure
+        $httpBackend.expectPOST('/api/ado/auth/login').respond(-1);   // network failure
 
         AuthService.login('a@b.com', 'x').catch(function (msg) { error = msg; });
         $httpBackend.flush();

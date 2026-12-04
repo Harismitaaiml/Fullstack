@@ -31,7 +31,7 @@ describe('CoursesController', function () {
 
     it('loads the courses when the page opens (successful response)', function () {
         loginAs('Student');
-        $httpBackend.expectGET('/api/courses').respond(200, SAMPLE_COURSES);
+        $httpBackend.expectGET('/api/ado/courses').respond(200, SAMPLE_COURSES);
 
         var view = render();
 
@@ -43,7 +43,7 @@ describe('CoursesController', function () {
 
     it('shows an error and an empty list when the API fails', function () {
         loginAs('Student');
-        $httpBackend.expectGET('/api/courses').respond(500, { message: 'A database error occurred. Please try again later.' });
+        $httpBackend.expectGET('/api/ado/courses').respond(500, { message: 'A database error occurred. Please try again later.' });
 
         var view = render();
 
@@ -54,12 +54,12 @@ describe('CoursesController', function () {
 
     it('Teacher: saving a new course POSTs it and reloads the list', function () {
         loginAs('Teacher');
-        $httpBackend.expectGET('/api/courses').respond(200, []);
+        $httpBackend.expectGET('/api/ado/courses').respond(200, []);
         var view = render();
 
         view.vm.form = { title: 'Physics', description: '', credits: 4 };
-        $httpBackend.expectPOST('/api/courses', view.vm.form).respond(201, { courseId: 3 });
-        $httpBackend.expectGET('/api/courses').respond(200, [{ courseId: 3, title: 'Physics', credits: 4 }]);
+        $httpBackend.expectPOST('/api/ado/courses', view.vm.form).respond(201, { courseId: 3 });
+        $httpBackend.expectGET('/api/ado/courses').respond(200, [{ courseId: 3, title: 'Physics', credits: 4 }]);
         view.vm.save();
         $httpBackend.flush();
 
@@ -69,10 +69,10 @@ describe('CoursesController', function () {
 
     it('Teacher: a failed delete shows the error message', function () {
         loginAs('Teacher');
-        $httpBackend.expectGET('/api/courses').respond(200, SAMPLE_COURSES);
+        $httpBackend.expectGET('/api/ado/courses').respond(200, SAMPLE_COURSES);
         var view = render();
 
-        $httpBackend.expectDELETE('/api/courses/1').respond(404);
+        $httpBackend.expectDELETE('/api/ado/courses/1').respond(404);
         view.vm.remove(SAMPLE_COURSES[0]);
         $httpBackend.flush();
 
@@ -83,7 +83,7 @@ describe('CoursesController', function () {
 
     it('Student: sees a read-only view with no add form or edit/delete buttons', function () {
         loginAs('Student');
-        $httpBackend.expectGET('/api/courses').respond(200, SAMPLE_COURSES);
+        $httpBackend.expectGET('/api/ado/courses').respond(200, SAMPLE_COURSES);
 
         var view = render();
 
@@ -96,7 +96,7 @@ describe('CoursesController', function () {
 
     it('Teacher: sees the add form and edit/delete buttons on every row', function () {
         loginAs('Teacher');
-        $httpBackend.expectGET('/api/courses').respond(200, SAMPLE_COURSES);
+        $httpBackend.expectGET('/api/ado/courses').respond(200, SAMPLE_COURSES);
 
         var view = render();
 
@@ -109,7 +109,7 @@ describe('CoursesController', function () {
 
     it('Student: calling remove() does nothing (no HTTP request is sent)', function () {
         loginAs('Student');
-        $httpBackend.expectGET('/api/courses').respond(200, SAMPLE_COURSES);
+        $httpBackend.expectGET('/api/ado/courses').respond(200, SAMPLE_COURSES);
         var view = render();
 
         view.vm.remove(SAMPLE_COURSES[0]);

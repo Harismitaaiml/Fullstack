@@ -17,7 +17,7 @@ describe('CourseService', function () {
 
     it('returns the course list on success (and sends the JWT)', function () {
         var result;
-        $httpBackend.expectGET('/api/courses', function (headers) {
+        $httpBackend.expectGET('/api/ado/courses', function (headers) {
             return headers.Authorization === 'Bearer test-token-Teacher';
         }).respond(200, SAMPLE_COURSES);
 
@@ -30,7 +30,7 @@ describe('CourseService', function () {
 
     it('POSTs a new course with the right body', function () {
         var body = { title: 'Physics', description: 'Mechanics', credits: 4 };
-        $httpBackend.expectPOST('/api/courses', body).respond(201, angular.extend({ courseId: 9 }, body));
+        $httpBackend.expectPOST('/api/ado/courses', body).respond(201, angular.extend({ courseId: 9 }, body));
 
         var created;
         CourseService.create(body).then(function (c) { created = c; });
@@ -41,7 +41,7 @@ describe('CourseService', function () {
 
     it('turns a 500 error into the server message', function () {
         var error;
-        $httpBackend.expectGET('/api/courses')
+        $httpBackend.expectGET('/api/ado/courses')
             .respond(500, { message: 'A database error occurred. Please try again later.' });
 
         CourseService.getAll().catch(function (msg) { error = msg; });
@@ -52,7 +52,7 @@ describe('CourseService', function () {
 
     it('turns a 403 into a permission message', function () {
         var error;
-        $httpBackend.expectDELETE('/api/courses/1').respond(403);
+        $httpBackend.expectDELETE('/api/ado/courses/1').respond(403);
 
         CourseService.remove(1).catch(function (msg) { error = msg; });
         $httpBackend.flush();

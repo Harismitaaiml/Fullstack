@@ -18,7 +18,7 @@ describe('LoginController', function () {
     });
 
     it('goes to the courses page after a successful login', function () {
-        $httpBackend.expectPOST('/api/auth/login').respond(200, {
+        $httpBackend.expectPOST('/api/ado/auth/login').respond(200, {
             token: 'jwt', name: 'Ravi', email: 'student@school.com', role: 'Student',
             expiresAt: new Date(Date.now() + 3600000).toISOString()
         });
@@ -33,7 +33,7 @@ describe('LoginController', function () {
     });
 
     it('shows the error message and stays on the page when login fails', function () {
-        $httpBackend.expectPOST('/api/auth/login').respond(401, { message: 'Invalid email or password.' });
+        $httpBackend.expectPOST('/api/ado/auth/login').respond(401, { message: 'Invalid email or password.' });
 
         vm.credentials = { email: 'student@school.com', password: 'nope' };
         vm.login();

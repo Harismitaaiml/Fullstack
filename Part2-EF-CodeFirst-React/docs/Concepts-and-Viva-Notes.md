@@ -1,7 +1,9 @@
 # Concepts and Viva Notes (Part 2, Section 8)
 
+> **One shared API:** Part 2 is the **EF Core Code First** slice of `SchoolPortal.Api`: URLs under `/api/codefirst`, code in `SchoolPortal.Api/DataAccess/CodeFirst/`, React app served at `/part2/`.
+
 ## 8.1 MVC / Web API
-- **Model**: `Models/User.cs`, `Course.cs` (`Course` and `Enrollment`), and the DTOs in `Models/Dtos.cs`.
+- **Model**: the Code First entities in `DataAccess/CodeFirst/Entities/` (`User`, `Course`, `Enrollment`), mapped to the shared API models in `Models/` (`Course`, `User`, DTOs).
 - **Controller**: `CoursesController`, `AuthController`. They handle requests, apply rules and return status codes.
 - **View**: the React app. The API returns JSON, and React renders it.
 - **REST**: GET = read, POST = create, PUT = update, DELETE = delete. Status codes: 200/201/204/400/401/403/404/500.
@@ -26,13 +28,13 @@
 ## 8.4 Entity Framework Code First
 | Concept | Where in this project |
 |---|---|
-| **Model classes** | `Models/*.cs`. You write the C# classes first, and EF makes the tables |
-| **DbContext** | `Data/AppDbContext.cs`. It has a `DbSet<>` per table and tracks changes |
+| **Model classes** | `DataAccess/CodeFirst/Entities/*.cs`. You write the C# classes first, and EF makes the tables |
+| **DbContext** | `DataAccess/CodeFirst/AppDbContext.cs`. It has a `DbSet<>` per table and tracks changes |
 | **Data Annotations** | `[Key]`, `[Required]`, `[MaxLength]`, `[Column(TypeName="date")]`, `[Table]`, `[Range]` on the models |
 | **Fluent API** | `OnModelCreating`: unique index on Email, check constraints, relationships (`HasOne/WithMany/HasForeignKey`), delete behaviour |
 | **Seed data** | `HasData(...)` in `OnModelCreating`. Inserted by the migration |
-| **Migrations** | `Add-Migration InitialCreate` generates code, `Update-Database` applies it, `Remove-Migration` undoes the last unapplied migration |
-| **Connection string** | `appsettings.json` → `AddDbContext<AppDbContext>(o => o.UseSqlServer(...))` in `Program.cs` |
+| **Migrations** | In `DataAccess/CodeFirst/Migrations/`. `Add-Migration <Name> -Context AppDbContext -OutputDir DataAccess/CodeFirst/Migrations` generates code, `Update-Database -Context AppDbContext` applies it, and `Remove-Migration -Context AppDbContext` undoes the last unapplied one. `-Context` is needed because the one API has two DbContexts |
+| **Connection string** | `appsettings.json` → `ConnectionStrings:CodeFirst` → `AddDbContext<AppDbContext>(o => o.UseSqlServer(...))` in `Program.cs` |
 | **Change tracking** | `UpdateAsync` loads the entity, changes its properties and calls `SaveChangesAsync()`. EF writes the UPDATE |
 | **`AsNoTracking()`** | Used for read-only queries, which is faster |
 

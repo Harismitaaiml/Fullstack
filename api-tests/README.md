@@ -1,30 +1,31 @@
-# API testing
+# API testing (one API, three approaches)
+
+The single Web API runs at `https://localhost:44312`. Each part has its own URL prefix:
+
+| Part | Prefix | Database |
+|---|---|---|
+| 1 ADO.NET | `/api/ado` | SchoolPortalDb |
+| 2 EF Code First | `/api/codefirst` | SchoolPortalEfDb |
+| 3 EF Database First | `/api/dbfirst` | SchoolPortalDbFirstDb |
 
 The API is tested at three levels:
 
 | Level | What | Where |
 |---|---|---|
-| **Automated** | `RoleAccessIntegrationTests`: the real API runs in memory and receives real HTTP requests with real JWT tokens. Checks 401 (no token), 403 (Student create/update/delete), and 201/204 (Teacher) | `*.Tests/RoleAuthorizationTests.cs` in every part (`dotnet test`) |
-| **Manual, in Visual Studio** | 15 requests covering login, roles, CRUD, validation and errors, each labelled with the expected status code | `SchoolPortal*.Api/*.http` in every part |
-| **Manual + assertions, in Postman** | 16 requests, each with `pm.test` assertions. Run them all with the Collection Runner | `api-tests/SchoolPortal.postman_collection.json` |
+| **Automated** | `RoleAccessIntegrationTests`: the real API runs in memory with real JWTs. Every test runs once per approach: 401 (no token), 403 (Student create/update/delete), 201/204 (Teacher) | `SchoolPortal.Tests` (`dotnet test SchoolPortal.Tests`) |
+| **Manual, in Visual Studio** | 15 requests with expected status codes. Switch parts by changing `@approach` | `SchoolPortal.Api/SchoolPortal.Api.http` |
+| **Manual + assertions, in Postman** | 48 requests (3 folders × 16), each with `pm.test` assertions | `api-tests/SchoolPortal.postman_collection.json` |
 
-Swagger UI is also available at `https://localhost:<port>/swagger` while the app runs.
+Swagger UI: `https://localhost:44312/swagger`
 
-## Option A: `.http` file in Visual Studio (no install)
-1. Start the app with **IIS Express** (Ctrl+F5).
-2. In Solution Explorer, open `SchoolPortalEF.Api.http` (or the one for Part 1 or Part 3).
-3. Click **Send request** above request 1, then request 2. They save the Teacher and Student tokens.
-4. Click **Send request** on the rest, top to bottom. The response appears on the right. Check that each status code matches the comment above the request.
+## Postman Collection Runner
+1. Start the app: open `SchoolPortal.sln`, choose **IIS Express**, press **Ctrl+F5**.
+2. In Postman, go to **Import** and drop in `api-tests/SchoolPortal.postman_collection.json`. If Postman asks to **upgrade to v3 YAML**, click Upgrade. If an older "School Portal API tests" collection is still listed, delete it first.
+3. Go to **Settings → General** and turn **SSL certificate verification** OFF.
+4. `baseUrl` is already `https://localhost:44312`.
+5. Open the collection's **⋯** menu, choose **Run**, then **Start run** (Run method: **Local**). It runs all three folders in order.
 
-## Option B: Postman Collection Runner
-1. Start the app with **IIS Express** (Ctrl+F5).
-2. In Postman, go to **Import** and choose `api-tests/SchoolPortal.postman_collection.json`.
-3. Go to **Settings → General** and turn **SSL certificate verification** OFF (IIS Express uses a development certificate).
-4. Open the collection's **Variables** tab and set `baseUrl`:
-   - Part 1: `https://localhost:44312`
-   - Part 2: `https://localhost:44313`
-   - Part 3: `https://localhost:44314`
-5. Click **Run collection**, then **Run**. All requests run in order, and every test should be green.
+Each folder (Part 1, Part 2, Part 3) runs the same 16 checks against its own approach:
 
 | # | Request | Expected |
 |---|---|---|

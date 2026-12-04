@@ -1,19 +1,20 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// `npm run build` writes the finished app into the Web API's wwwroot folder,
-// so IIS Express serves the React app and the API from the same address.
+// This React app (EF Core Database First) is served by the ONE shared Web API at /part3/.
+// `npm run build` writes it into SchoolPortal.Api/wwwroot/part3.
 export default defineConfig({
     plugins: [react()],
+    base: '/part3/',
     build: {
-        outDir: '../SchoolPortalDbFirst.Api/wwwroot',
+        outDir: '../../SchoolPortal.Api/wwwroot/part3',
         emptyOutDir: true
     },
     // `npm run dev` (optional): React on http://localhost:5173, API calls forwarded to IIS Express
     server: {
         port: 5173,
         proxy: {
-            '/api': { target: 'https://localhost:44314', changeOrigin: true, secure: false }
+            '/api': { target: 'https://localhost:44312', changeOrigin: true, secure: false }
         }
     }
 });

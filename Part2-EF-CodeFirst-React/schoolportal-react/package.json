@@ -2,7 +2,7 @@
   "name": "schoolportal-react",
   "version": "1.0.0",
   "private": true,
-  "description": "React + Axios frontend for SchoolPortalEF (built into SchoolPortalEF.Api/wwwroot)",
+  "description": "Part 2 React + Axios frontend (EF Core Code First), built into SchoolPortal.Api/wwwroot/part2",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

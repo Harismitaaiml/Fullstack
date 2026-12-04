@@ -2,12 +2,15 @@
 
 Short explanations tied to **this** project. Each one tells you where to point in the code.
 
+> **One shared API:** all three parts run on the same Web API project (`SchoolPortal.Api`). Part 1's code is the **ADO.NET** slice: URLs under `/api/ado`, repositories in `SchoolPortal.Api/DataAccess/AdoNet/`, frontend in `SchoolPortal.Api/wwwroot/part1/`.
+
 ## 7.1 MVC / Web API architecture
 - **Model**: classes that represent data. Here: `Models/User.cs`, `Models/Course.cs` and the DTOs in `Models/Dtos.cs`.
 - **View**: what the user sees. In a Web API the server returns JSON, and the "view" is the AngularJS app (`wwwroot/views/*.html`).
 - **Controller**: receives HTTP requests, applies rules and returns responses. Here: `Controllers/CoursesController.cs` and `AuthController.cs`.
 - **Web API pattern (REST)**: resources sit at URLs (`/api/courses`), HTTP verbs map to CRUD (GET = read, POST = create, PUT = update, DELETE = delete), and status codes show the result (200, 201, 204, 400, 401, 403, 404, 500).
 - **Layers**: Controller → Repository (DAL) → SQL Server. Controllers never write SQL.
+- **One API, three approaches**: the course logic is written once in `CoursesControllerBase`. `AdoCoursesController` only sets the URL `/api/ado/courses` and picks the ADO.NET repository (a *keyed service* registered in `Program.cs`).
 
 ## 7.2 SQL Server Management Studio (SSMS)
 - The tool used to connect to SQL Server, run `SchoolPortal.sql`, browse tables, run queries and draw database diagrams.
@@ -18,7 +21,7 @@ Short explanations tied to **this** project. Each one tells you where to point i
 - **Tables**: `Users`, `Courses`, `Enrollments`.
 - **Joins and subqueries**: example queries are at the bottom of `Database/SchoolPortal.sql`. They show an INNER JOIN of students to courses, a LEFT JOIN that counts students per course, and a subquery that finds courses with no enrolments.
 
-## 7.4 ADO.NET concepts (all in `DataAccess/`)
+## 7.4 ADO.NET concepts (all in `SchoolPortal.Api/DataAccess/AdoNet/`)
 | Concept | Where |
 |---|---|
 | `SqlConnection` | Opened in every repository method with `await using` and closed automatically |
@@ -27,7 +30,7 @@ Short explanations tied to **this** project. Each one tells you where to point i
 | `SqlDataAdapter` + `DataSet` | `CourseRepository.GetByIdAsync`. Disconnected: the data is filled into memory and the connection is closed |
 | `ExecuteScalar` | Create/Update/Delete read back `SCOPE_IDENTITY()` or `@@ROWCOUNT` |
 | Parameterized queries | `command.Parameters.Add("@Title", SqlDbType.NVarChar, 150)`. Values are never concatenated into SQL, which **prevents SQL injection** |
-| Connection string management | `appsettings.json` → `ConnectionStrings:DefaultConnection`, injected through `IConfiguration` |
+| Connection string management | `appsettings.json` → `ConnectionStrings:AdoNet`, injected through `IConfiguration` |
 | No ORM | No Entity Framework. Every query and mapping is written by hand |
 
 ## 7.5 Visual Studio

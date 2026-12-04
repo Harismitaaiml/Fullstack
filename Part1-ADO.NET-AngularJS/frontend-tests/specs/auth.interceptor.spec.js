@@ -17,19 +17,19 @@ describe('authInterceptor', function () {
 
     it('does not add an Authorization header when nobody is logged in', function () {
         clearSession();
-        $httpBackend.expectGET('/api/courses', function (headers) {
+        $httpBackend.expectGET('/api/ado/courses', function (headers) {
             return headers.Authorization === undefined;
         }).respond(200, []);
 
-        $http.get('/api/courses');
+        $http.get('/api/ado/courses');
         $httpBackend.flush();
     });
 
     it('logs out and redirects to /login when the API answers 401', function () {
         loginAs('Student');
-        $httpBackend.expectGET('/api/courses').respond(401);
+        $httpBackend.expectGET('/api/ado/courses').respond(401);
 
-        $http.get('/api/courses').catch(angular.noop);
+        $http.get('/api/ado/courses').catch(angular.noop);
         $httpBackend.flush();
 
         expect(window.localStorage.getItem(SESSION_KEY)).toBeNull();
