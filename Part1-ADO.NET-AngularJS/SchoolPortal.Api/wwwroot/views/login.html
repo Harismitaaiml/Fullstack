@@ -1,20 +1,33 @@
-<section class="card narrow">
-    <h1>Log in</h1>
+<div class="auth">
+    <aside class="auth-hero">
+        <h2>Welcome back</h2>
+        <p>Sign in to view the course catalogue for your school.</p>
+        <ul>
+            <li>Students browse the course catalogue</li>
+            <li>Teachers create, edit and remove courses</li>
+            <li>Secure sign-in with JWT and hashed passwords</li>
+        </ul>
+    </aside>
 
-    <form name="loginForm" ng-submit="loginForm.$valid && vm.login()" novalidate>
-        <label>Email
-            <input type="email" name="email" ng-model="vm.credentials.email" required autocomplete="username" />
-        </label>
-        <label>Password
-            <input type="password" name="password" ng-model="vm.credentials.password" required autocomplete="current-password" />
-        </label>
+    <section class="card auth-card">
+        <h1>Log in</h1>
+        <p class="subtitle">Use the email you registered with.</p>
 
-        <p class="alert alert-error" ng-if="vm.error" id="login-error">{{ vm.error }}</p>
+        <form name="loginForm" ng-submit="loginForm.$valid && vm.login()" novalidate>
+            <label>Email
+                <input type="email" name="email" ng-model="vm.credentials.email" required autocomplete="username" placeholder="you@school.com" />
+            </label>
+            <label>Password
+                <input type="password" name="password" ng-model="vm.credentials.password" required autocomplete="current-password" />
+            </label>
 
-        <button type="submit" class="btn btn-primary" ng-disabled="vm.busy || loginForm.$invalid">
-            {{ vm.busy ? 'Logging in...' : 'Log in' }}
-        </button>
-    </form>
+            <p class="alert alert-error" ng-if="vm.error" id="login-error">{{ vm.error }}</p>
 
-    <p class="muted">No account? <a href="#!/register">Register here</a></p>
-</section>
+            <button type="submit" class="btn btn-primary" ng-disabled="vm.busy || loginForm.$invalid">
+                {{ vm.busy ? 'Logging in...' : 'Log in' }}
+            </button>
+        </form>
+
+        <p class="auth-footer">No account? <a href="#!/register">Register here</a></p>
+    </section>
+</div>

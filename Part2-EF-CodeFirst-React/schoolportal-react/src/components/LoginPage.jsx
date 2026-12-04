@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { login } from '../services/authService';
+import AuthHero from './AuthHero';
 
 export default function LoginPage({ onLogin }) {
     const navigate = useNavigate();
@@ -27,27 +28,32 @@ export default function LoginPage({ onLogin }) {
     }
 
     return (
-        <section className="card narrow">
-            <h1>Log in</h1>
-            {info && <p id="login-info" className="alert alert-ok">{info}</p>}
+        <div className="auth">
+            <AuthHero heading="Welcome back" text="Sign in to view the course catalogue for your school." />
 
-            <form id="login-form" onSubmit={handleSubmit}>
-                <label htmlFor="login-email">Email</label>
-                <input id="login-email" type="email" value={email} required
-                       autoComplete="username" onChange={(e) => setEmail(e.target.value)} />
+            <section className="card auth-card">
+                <h1>Log in</h1>
+                <p className="subtitle">Use the email you registered with.</p>
+                {info && <p id="login-info" className="alert alert-ok">{info}</p>}
 
-                <label htmlFor="login-password">Password</label>
-                <input id="login-password" type="password" value={password} required
-                       autoComplete="current-password" onChange={(e) => setPassword(e.target.value)} />
+                <form id="login-form" onSubmit={handleSubmit}>
+                    <label htmlFor="login-email">Email</label>
+                    <input id="login-email" type="email" value={email} required placeholder="you@school.com"
+                           autoComplete="username" onChange={(e) => setEmail(e.target.value)} />
 
-                {error && <p id="login-error" role="alert" className="alert alert-error">{error}</p>}
+                    <label htmlFor="login-password">Password</label>
+                    <input id="login-password" type="password" value={password} required
+                           autoComplete="current-password" onChange={(e) => setPassword(e.target.value)} />
 
-                <button id="login-submit" type="submit" className="btn btn-primary" disabled={busy}>
-                    {busy ? 'Logging in...' : 'Log in'}
-                </button>
-            </form>
+                    {error && <p id="login-error" role="alert" className="alert alert-error">{error}</p>}
 
-            <p className="muted">No account? <Link to="/register">Register here</Link></p>
-        </section>
+                    <button id="login-submit" type="submit" className="btn btn-primary" disabled={busy}>
+                        {busy ? 'Logging in...' : 'Log in'}
+                    </button>
+                </form>
+
+                <p className="auth-footer">No account? <Link to="/register">Register here</Link></p>
+            </section>
+        </div>
     );
 }

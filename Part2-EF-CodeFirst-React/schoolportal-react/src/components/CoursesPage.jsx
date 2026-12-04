@@ -75,72 +75,109 @@ export default function CoursesPage() {
     }
 
     const change = (field) => (e) => setForm({ ...form, [field]: e.target.value });
+    const totalCredits = courses.reduce((sum, c) => sum + (Number(c.credits) || 0), 0);
 
     return (
-        <section id="courses-page" className="card">
-            <h1>Courses</h1>
-            {!teacher && <p id="readonly-note" className="muted">You are viewing courses in read-only mode.</p>}
+        <section id="courses-page">
+            <div className="page-header">
+                <h1>Courses</h1>
+                <p className="muted">
+                    {teacher ? 'Create, edit and remove courses in the catalogue.' : 'Browse the courses offered this term.'}
+                </p>
+            </div>
 
+            {!teacher && <p id="readonly-note" className="notice">You are viewing courses in read-only mode.</p>}
             {error && <p id="courses-error" role="alert" className="alert alert-error">{error}</p>}
 
-            {teacher && (
-                <form id="course-form" className="course-form" onSubmit={handleSave}>
-                    <h2>{editingId ? 'Edit course' : 'Add a course'}</h2>
+            <div className="stats">
+                <div className="stat">
+                    <span className="stat-label">Courses</span>
+                    <span className="stat-value">{loading ? '–' : courses.length}</span>
+                </div>
+                <div className="stat">
+                    <span className="stat-label">Total credits</span>
+                    <span className="stat-value">{loading ? '–' : totalCredits}</span>
+                </div>
+                <div className="stat">
+                    <span className="stat-label">Your access</span>
+                    <span className="stat-value text">{teacher ? 'Full access (CRUD)' : 'View only'}</span>
+                </div>
+            </div>
 
-                    <label htmlFor="course-title">Title</label>
-                    <input id="course-title" value={form.title} onChange={change('title')} required maxLength={150} />
+            <div className={teacher ? 'layout with-form' : 'layout'}>
+                {teacher && (
+                    <form id="course-form" className="card course-form" onSubmit={handleSave}>
+                        <h2>{editingId ? 'Edit course' : 'Add a course'}</h2>
+                        <p className="muted small">{editingId ? `Editing course #${editingId}` : 'New courses appear in the table straight away.'}</p>
 
-                    <label htmlFor="course-description">Description</label>
-                    <textarea id="course-description" value={form.description} onChange={change('description')} maxLength={1000} />
+                        <label htmlFor="course-title">Title</label>
+                        <input id="course-title" value={form.title} onChange={change('title')} required maxLength={150} />
 
-                    <label htmlFor="course-credits">Credits (1-10)</label>
-                    <input id="course-credits" type="number" min={1} max={10} value={form.credits}
-                           onChange={change('credits')} required />
+                        <label htmlFor="course-description">Description</label>
+                        <textarea id="course-description" value={form.description} onChange={change('description')} maxLength={1000} />
 
-                    <button id="course-submit" type="submit" className="btn btn-primary">
-                        {editingId ? 'Save changes' : 'Add course'}
-                    </button>
-                    {editingId && (
-                        <button type="button" className="btn btn-light" onClick={cancelEdit}>Cancel</button>
+                        <label htmlFor="course-credits">Credits (1-10)</label>
+                        <input id="course-credits" type="number" min={1} max={10} value={form.credits}
+                               onChange={change('credits')} required />
+
+                        <div className="form-actions">
+                            <button id="course-submit" type="submit" className="btn btn-primary">
+                                {editingId ? 'Save changes' : 'Add course'}
+                            </button>
+                            {editingId && (
+                                <button type="button" className="btn btn-light" onClick={cancelEdit}>Cancel</button>
+                            )}
+                        </div>
+                    </form>
+                )}
+
+                <div className="card table-card">
+                    <div className="card-header">
+                        <h2>Course catalogue</h2>
+                    </div>
+
+                    {loading && <p className="muted pad">Loading...</p>}
+
+                    {!loading && courses.length > 0 && (
+                        <table className="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Title</th>
+                                    <th>Description</th>
+                                    <th>Credits</th>
+                                    {teacher && <th className="actions">Actions</th>}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {courses.map((c) => (
+                                    <tr key={c.courseId} className="course-row">
+                                        <td className="cell-id">{c.courseId}</td>
+                                        <td className="cell-title">{c.title}</td>
+                                        <td className="cell-desc">{c.description}</td>
+                                        <td><span className="pill">{c.credits}</span></td>
+                                        {teacher && (
+                                            <td className="actions">
+                                                <button className="btn btn-light btn-sm btn-edit" aria-label={`Edit ${c.title}`}
+                                                        onClick={() => startEdit(c)}>Edit</button>
+                                                <button className="btn btn-danger btn-sm btn-delete" aria-label={`Delete ${c.title}`}
+                                                        onClick={() => handleDelete(c)}>Delete</button>
+                                            </td>
+                                        )}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
                     )}
-                </form>
-            )}
 
-            {loading && <p>Loading...</p>}
-
-            {!loading && courses.length > 0 && (
-                <table className="table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Title</th>
-                            <th>Description</th>
-                            <th>Credits</th>
-                            {teacher && <th>Actions</th>}
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {courses.map((c) => (
-                            <tr key={c.courseId} className="course-row">
-                                <td>{c.courseId}</td>
-                                <td>{c.title}</td>
-                                <td>{c.description}</td>
-                                <td>{c.credits}</td>
-                                {teacher && (
-                                    <td className="actions">
-                                        <button className="btn btn-light btn-edit" aria-label={`Edit ${c.title}`}
-                                                onClick={() => startEdit(c)}>Edit</button>
-                                        <button className="btn btn-danger btn-delete" aria-label={`Delete ${c.title}`}
-                                                onClick={() => handleDelete(c)}>Delete</button>
-                                    </td>
-                                )}
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            )}
-
-            {!loading && courses.length === 0 && !error && <p className="muted">No courses yet.</p>}
+                    {!loading && courses.length === 0 && !error && (
+                        <div className="empty">
+                            <p className="empty-title">No courses yet.</p>
+                            <p className="muted">{teacher ? 'Add the first course with the form.' : 'Check back soon.'}</p>
+                        </div>
+                    )}
+                </div>
+            </div>
         </section>
     );
 }

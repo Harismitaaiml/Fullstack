@@ -1,31 +1,44 @@
-<section class="card narrow">
-    <h1>Create an account</h1>
+<div class="auth">
+    <aside class="auth-hero">
+        <h2>Join School Portal</h2>
+        <p>Create a Student or Teacher account in under a minute.</p>
+        <ul>
+            <li>Students browse the course catalogue</li>
+            <li>Teachers create, edit and remove courses</li>
+            <li>Secure sign-in with JWT and hashed passwords</li>
+        </ul>
+    </aside>
 
-    <form name="regForm" ng-submit="regForm.$valid && vm.register()" novalidate>
-        <label>Name
-            <input type="text" ng-model="vm.account.name" required maxlength="100" />
-        </label>
-        <label>Date of birth
-            <input type="date" ng-model="vm.account.dateOfBirth" required />
-        </label>
-        <label>Designation
-            <select ng-model="vm.account.designation" required>
-                <option value="Student">Student</option>
-                <option value="Teacher">Teacher</option>
-            </select>
-        </label>
-        <label>Email
-            <input type="email" ng-model="vm.account.email" required />
-        </label>
-        <label>Password (min 6 characters)
-            <input type="password" ng-model="vm.account.password" required ng-minlength="6" />
-        </label>
+    <section class="card auth-card">
+        <h1>Create an account</h1>
+        <p class="subtitle">All fields are required.</p>
 
-        <p class="alert alert-error" ng-if="vm.error">{{ vm.error }}</p>
-        <p class="alert alert-ok" ng-if="vm.success">{{ vm.success }}</p>
+        <form name="regForm" ng-submit="regForm.$valid && vm.register()" novalidate>
+            <label>Name
+                <input type="text" ng-model="vm.account.name" required maxlength="100" />
+            </label>
+            <label>Date of birth
+                <input type="date" ng-model="vm.account.dateOfBirth" required />
+            </label>
+            <label>Designation
+                <select ng-model="vm.account.designation" required>
+                    <option value="Student">Student</option>
+                    <option value="Teacher">Teacher</option>
+                </select>
+            </label>
+            <label>Email
+                <input type="email" ng-model="vm.account.email" required placeholder="you@school.com" />
+            </label>
+            <label>Password (min 6 characters)
+                <input type="password" ng-model="vm.account.password" required ng-minlength="6" />
+            </label>
 
-        <button type="submit" class="btn btn-primary" ng-disabled="vm.busy || regForm.$invalid">Register</button>
-    </form>
+            <p class="alert alert-error" ng-if="vm.error">{{ vm.error }}</p>
+            <p class="alert alert-ok" ng-if="vm.success">{{ vm.success }}</p>
 
-    <p class="muted">Already registered? <a href="#!/login">Log in</a></p>
-</section>
+            <button type="submit" class="btn btn-primary" ng-disabled="vm.busy || regForm.$invalid">Register</button>
+        </form>
+
+        <p class="auth-footer">Already registered? <a href="#!/login">Log in</a></p>
+    </section>
+</div>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { register } from '../services/authService';
+import AuthHero from './AuthHero';
 
 export default function RegisterPage() {
     const navigate = useNavigate();
@@ -24,35 +25,41 @@ export default function RegisterPage() {
     }
 
     return (
-        <section className="card narrow">
-            <h1>Create an account</h1>
+        <div className="auth">
+            <AuthHero heading="Join School Portal" text="Create a Student or Teacher account in under a minute." />
 
-            <form id="register-form" onSubmit={handleSubmit}>
-                <label htmlFor="reg-name">Name</label>
-                <input id="reg-name" value={form.name} onChange={change('name')} required maxLength={100} />
+            <section className="card auth-card">
+                <h1>Create an account</h1>
+                <p className="subtitle">All fields are required.</p>
 
-                <label htmlFor="reg-dob">Date of birth</label>
-                <input id="reg-dob" type="date" value={form.dateOfBirth} onChange={change('dateOfBirth')} required />
+                <form id="register-form" onSubmit={handleSubmit}>
+                    <label htmlFor="reg-name">Name</label>
+                    <input id="reg-name" value={form.name} onChange={change('name')} required maxLength={100} />
 
-                <label htmlFor="reg-designation">Designation</label>
-                <select id="reg-designation" value={form.designation} onChange={change('designation')}>
-                    <option value="Student">Student</option>
-                    <option value="Teacher">Teacher</option>
-                </select>
+                    <label htmlFor="reg-dob">Date of birth</label>
+                    <input id="reg-dob" type="date" value={form.dateOfBirth} onChange={change('dateOfBirth')} required />
 
-                <label htmlFor="reg-email">Email</label>
-                <input id="reg-email" type="email" value={form.email} onChange={change('email')} required />
+                    <label htmlFor="reg-designation">Designation</label>
+                    <select id="reg-designation" value={form.designation} onChange={change('designation')}>
+                        <option value="Student">Student</option>
+                        <option value="Teacher">Teacher</option>
+                    </select>
 
-                <label htmlFor="reg-password">Password (min 6 characters)</label>
-                <input id="reg-password" type="password" value={form.password} onChange={change('password')}
-                       required minLength={6} />
+                    <label htmlFor="reg-email">Email</label>
+                    <input id="reg-email" type="email" value={form.email} onChange={change('email')} required
+                           placeholder="you@school.com" />
 
-                {error && <p id="reg-error" role="alert" className="alert alert-error">{error}</p>}
+                    <label htmlFor="reg-password">Password (min 6 characters)</label>
+                    <input id="reg-password" type="password" value={form.password} onChange={change('password')}
+                           required minLength={6} />
 
-                <button id="reg-submit" type="submit" className="btn btn-primary" disabled={busy}>Register</button>
-            </form>
+                    {error && <p id="reg-error" role="alert" className="alert alert-error">{error}</p>}
 
-            <p className="muted">Already registered? <Link to="/login">Log in</Link></p>
-        </section>
+                    <button id="reg-submit" type="submit" className="btn btn-primary" disabled={busy}>Register</button>
+                </form>
+
+                <p className="auth-footer">Already registered? <Link to="/login">Log in</Link></p>
+            </section>
+        </div>
     );
 }

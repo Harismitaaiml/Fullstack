@@ -11,6 +11,10 @@
                 var u = AuthService.getUser();
                 return u ? u.name : '';
             };
+            vm.initials = function () {
+                return vm.userName().split(' ').filter(Boolean).slice(0, 2)
+                    .map(function (p) { return p[0].toUpperCase(); }).join('');
+            };
             vm.logout = function () {
                 AuthService.logout();
                 $location.path('/login');

@@ -21,6 +21,10 @@
                 return { title: '', description: '', credits: 3 };
             }
 
+            vm.totalCredits = function () {
+                return vm.courses.reduce(function (sum, c) { return sum + (Number(c.credits) || 0); }, 0);
+            };
+
             vm.load = function () {
                 vm.loading = true;
                 vm.error = null;
